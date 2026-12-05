@@ -1,0 +1,16 @@
+---
+- name: Configure Certbot certificate key defaults
+  ansible.builtin.lineinfile:
+    path: /etc/letsencrypt/cli.ini
+    regexp: '^\s*{{ item.option }}\s*='
+    line: "{{ item.option }} = {{ item.value }}"
+    create: true
+    owner: root
+    group: root
+    mode: "0600"
+  diff: false
+  loop:
+    - option: key-type
+      value: ecdsa
+    - option: elliptic-curve
+      value: secp384r1

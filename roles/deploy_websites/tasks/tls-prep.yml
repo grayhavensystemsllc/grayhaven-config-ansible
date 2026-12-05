@@ -17,6 +17,11 @@
     - /etc/letsencrypt/renewal-hooks/deploy
   when: deploy_websites_tls_mode == "host"
 
+- name: Configure Certbot for host TLS
+  ansible.builtin.include_role:
+    name: certbot
+  when: deploy_websites_tls_mode == "host"
+
 - name: Remove host certificate material in load balancer TLS mode
   ansible.builtin.file:
     path: "{{ item }}"

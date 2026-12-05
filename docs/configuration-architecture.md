@@ -298,9 +298,9 @@ Each local deployment writes status metadata under
 Website deployment runtime directories are recreated at boot by tmpfiles rules.
 
 Host TLS mode issues certificates with Let's Encrypt through DNS-01 validation
-using the role-specific DigitalOcean DNS token from the vault. Certbot renewals
-are handled by the system timer installed by the Certbot package. A deploy hook
-reloads Nginx after certificate renewal.
+using the role-specific DigitalOcean DNS token from the vault. Certbot uses
+ECDSA P-384 for issuance and renewal. The Certbot package provides the renewal
+timer, and a deploy hook reloads Nginx after renewal.
 
 In host TLS mode, Nginx rejects hostnames that are not explicitly configured so
 unknown hostnames do not fall through to a managed web site.
