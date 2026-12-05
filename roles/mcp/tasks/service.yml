@@ -12,6 +12,11 @@
     - /etc/letsencrypt/renewal-hooks/deploy
     - "{{ mcp_certbot_marker_dir }}"
 
+- name: Configure Certbot for host TLS
+  ansible.builtin.include_role:
+    name: certbot
+  when: mcp_tls_mode == "host"
+
 - name: Store MCP certificate DNS credentials
   ansible.builtin.copy:
     dest: "{{ mcp_certbot_credentials_file }}"
