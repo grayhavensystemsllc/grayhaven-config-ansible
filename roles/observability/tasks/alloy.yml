@@ -11,10 +11,12 @@
     - not observability_metrics_enabled
     - "'alloy.service' in ansible_facts.services"
 
-- name: Install Grafana Alloy
+- name: Install the approved Grafana Alloy version
   ansible.builtin.dnf:
-    name: "{{ observability_alloy_package }}"
+    name: "{{ observability_alloy_package }}-{{ observability.grafana_cloud.alloy_version }}"
     state: present
+    allow_downgrade: true
+    disable_excludes: "{{ observability_alloy_repo_name }}"
   when: observability_metrics_enabled
 
 - name: Configure Grafana Alloy service defaults

@@ -152,7 +152,8 @@ distribution facts and EPEL definitions. DNF and EPEL use the approved
 `os_release` from `server_configuration.yml`. On AlmaLinux 10, EPEL metadata targets
 the matching operating system minor release, including after a stable minor
 upgrade. DigitalOcean and Grafana repositories are also configured during this
-phase.
+phase. The Grafana repository excludes Alloy from general package updates.
+Only the observability role overrides this exclusion.
 
 The full playbook enforces a common managed-host baseline before applying
 role-specific configuration. The baseline is implemented as focused roles so

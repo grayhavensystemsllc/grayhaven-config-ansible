@@ -48,8 +48,10 @@ When Grafana Cloud is enabled, Ansible expects production hosts to carry the
 
 ## Metrics
 
-Ansible installs Grafana Alloy on tagged production hosts and configures it to
-publish Prometheus-compatible metrics to Grafana Cloud.
+Ansible installs the Grafana Alloy version selected by
+`observability.grafana_cloud.alloy_version` in `grafana/observability.yml` on
+tagged production hosts. Convergence upgrades or downgrades Alloy to match
+that version. Alloy publishes Prometheus-compatible metrics to Grafana Cloud.
 
 Metrics include:
 
