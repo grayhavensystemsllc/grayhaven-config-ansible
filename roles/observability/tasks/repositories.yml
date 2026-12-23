@@ -1,4 +1,13 @@
 ---
+- name: Validate approved Grafana Alloy version
+  ansible.builtin.assert:
+    that:
+      - observability.grafana_cloud.alloy_version is defined
+      - observability.grafana_cloud.alloy_version is string
+      - observability.grafana_cloud.alloy_version is match('^[0-9]+\.[0-9]+\.[0-9]+$')
+    fail_msg: "grafana_cloud.alloy_version must specify a major, minor, and patch version."
+    quiet: true
+
 - name: Trust Grafana RPM signing key
   ansible.builtin.rpm_key:
     key: "{{ observability_alloy_repo_gpgkey }}"
@@ -10,6 +19,8 @@
     description: Grafana stable packages
     baseurl: "{{ observability_alloy_repo_baseurl }}"
     enabled: true
+    exclude:
+      - "{{ observability_alloy_package }}"
     gpgcheck: true
     repo_gpgcheck: true
     gpgkey: "{{ observability_alloy_repo_gpgkey }}"
